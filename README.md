@@ -74,7 +74,7 @@ docker compose down
 | `OLLAMA_MODEL` | `llm_service` | `qwen3.5:4b` | Модель для обработки текста |
 | `LLM_URL` | `site_service` | `http://llm_service:8001` | Адрес LLM-сервиса |
 | `DATABASE_URL` | `site_service` | `sqlite:////data/sqlite3.db` | Строка подключения к SQLite |
-| `MAX_TEXT_LENGTH` | `site_service` | `1000` в Compose | Максимальная длина текста на сервере |
+| `MAX_TEXT_LENGTH` | `site_service` | `2000` в Compose | Максимальная длина текста на сервере |
 
 `host.docker.internal` позволяет контейнеру обратиться к Ollama, запущенной на хосте. В Linux это обеспечивается настройкой `extra_hosts` в Compose-файле.
 
@@ -111,6 +111,18 @@ GET /health
 
 ```http
 GET /levels
+```
+
+### Получение максимальной длины текста
+
+```http
+GET /max_length
+```
+
+Ответ содержит текущий лимит текста, заданный переменной `MAX_TEXT_LENGTH`:
+
+```json
+{"maxLength": 2000}
 ```
 
 ### Сокращение текста
