@@ -20,7 +20,7 @@ services:
         environment:
             - LLM_URL=http://llm_service:8001
             - DATABASE_URL=sqlite:////data/sqlite3.db
-            - MAX_TEXT_LENGTH=1000
+            - MAX_TEXT_LENGTH=2000
         volumes:
             - site_service_data:/data
         depends_on:

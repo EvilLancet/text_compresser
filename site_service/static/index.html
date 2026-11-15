@@ -177,10 +177,10 @@
     </div>
 
     <script>
-        const MAX_LENGTH = 3000;
+        //const MAX_LENGTH = 3000;
 
         let levels = [];
-
+        let maxTextLength = 1000;
         const levelSelect = document.getElementById("compression");
         const btn = document.getElementById("btn");
         const resultDiv = document.getElementById("result");
@@ -250,11 +250,27 @@
             }
         }
 
+        async function loadMaxTextLength() {
+        try {
+            const response = await fetch('/max_length');
+            if (response.ok) {
+                const data = await response.json();
+                if (data.maxLength && typeof data.maxLength === 'number') {
+                    maxTextLength = data.maxLength;
+                    //document.getElementById('maxLength').textContent = maxTextLength;
+                    //document.getElementById('inputText').maxLength = maxTextLength;
+                    updateCharCounter();
+                }
+            }
+        } catch (error) {
+            console.log('Используется стандартная максимальная длина:', maxTextLength);
+        }
+}
 
         function updateCharCounter() {
             var len = inputEl.value.length;
-            charCounter.textContent = len + " / " + MAX_LENGTH;
-            charCounter.classList.toggle("over", len > MAX_LENGTH);
+            charCounter.textContent = len + " / " + maxTextLength;
+            charCounter.classList.toggle("over", len > maxTextLength);
         }
 
         inputEl.addEventListener("input", updateCharCounter);
@@ -434,6 +450,7 @@
 		}
 
 		init();
+        loadMaxTextLength();
 
         function setButtonToCancel() {
             btn.textContent = "Отменить";
@@ -471,8 +488,8 @@
                 return;
             }
 
-            if (text.length > MAX_LENGTH) {
-                resultDiv.textContent = "Текст слишком длинный (максимум " + MAX_LENGTH + " символов)";
+            if (text.length > maxTextLength) {
+                resultDiv.textContent = "Текст слишком длинный (максимум " + maxTextLength + " символов)";
                 showCopyButton(false);
                 return;
             }

@@ -1,5 +1,5 @@
 from uuid import uuid4
-
+import os
 from fastapi import APIRouter, HTTPException, Depends, Cookie, Response
 from fastapi.responses import FileResponse
 import httpx
@@ -10,6 +10,7 @@ from app.database import get_db
 from app.schemas import TextRequest
 from sqlalchemy.orm import Session
 
+MAX_TEXT_LENGTH = int(os.getenv("MAX_TEXT_LENGTH", 1000))
 
 router = APIRouter()
 
@@ -148,3 +149,12 @@ async def stop(
             status_code=502,
             detail="Не удалось связаться с LLM Service"
         )
+
+
+@router.get("/max_length")
+async def get_max_text_length():
+   
+    return {
+                "maxLength": MAX_TEXT_LENGTH
+            }
+    
