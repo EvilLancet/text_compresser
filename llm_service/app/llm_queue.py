@@ -17,7 +17,7 @@ class AiQueue:
         return self._active
 
     def get_wait_time(self):
-        return int((self._queue.qsize() + 1)*timeout.read)
+        return int((self._queue.qsize() + 1 + self._active)*timeout.read)
     
     async def add_request(self, payload: CompressRequest):
         future = asyncio.get_running_loop().create_future()
