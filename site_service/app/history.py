@@ -25,6 +25,7 @@ def delete_one_history(record_id: int, user_id: str, db: Session):
         db.query(SaveTable)
         .filter(
             SaveTable.id == record_id,
+            # Проверка владельца не позволяет удалить запись другого пользователя.
             SaveTable.UUID == user_id 
         )
         .first()

@@ -25,6 +25,7 @@ async def process_text(
         wait_response.raise_for_status()
         wait_seconds = int(wait_response.json()["wait_seconds"])
         
+        # Учитывает очередь перед отправкой запроса, чтобы не оборвать долгую обработку.
         timeout = httpx.Timeout(
             connect=5.0,
             read=wait_seconds + 10,

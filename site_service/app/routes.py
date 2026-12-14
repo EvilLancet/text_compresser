@@ -72,6 +72,7 @@ async def process_text(
     user_id: str | None = Cookie(default=None),
     db: Session = Depends(get_db)
 ):
+    # Cookie сохраняет один и тот же идентификатор между запросами анонимного пользователя.
     if not user_id:
         user_id = str(uuid4())
 
@@ -131,6 +132,7 @@ async def process_text(
             "success": False,
             "item": None
         }
+    # В историю попадают только успешно обработанные результаты.
     record = history.add_history_record(
         UUID=user_id,
         TextBefore=data.text,

@@ -17,7 +17,7 @@ SessionLocal = sessionmaker(
 
 Base = declarative_base()
 
-# Управленрие сессией базы данных
+# Закрывает сессию после обработки запроса, даже если обработчик завершился с ошибкой.
 async def get_db():
     db = SessionLocal()
     try:

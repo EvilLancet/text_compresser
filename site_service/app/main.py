@@ -15,6 +15,7 @@ app = FastAPI(
 app.mount("/static", StaticFiles(directory="static"), name="static")
 engine.connect()
 
+# Создаёт таблицы модели при старте, если база данных ещё пустая.
 Base.metadata.create_all(engine)
 app.include_router(router)
 

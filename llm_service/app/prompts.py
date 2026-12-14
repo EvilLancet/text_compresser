@@ -1,3 +1,4 @@
+# Описание уровней используется и для списка выбора, и для инструкции модели.
 COMPRESSION_LEVELS = [
     {
         "id": "minimal",
@@ -49,6 +50,7 @@ COMPRESSION_LEVELS = [
     }
 ]
 
+# По идентификатору запроса находится полная инструкция выбранного уровня.
 LEVELS_BY_ID = {
     level["id"]: level
     for level in COMPRESSION_LEVELS
@@ -59,6 +61,7 @@ def build_compression_messages(
     compression: str
 ) -> list[dict[str, str]]:
 
+    # Не отправляем модели пустой текст или неизвестный режим сокращения.
     if not text or not text.strip():
         raise ValueError("Исходный текст не может быть пустым")
 

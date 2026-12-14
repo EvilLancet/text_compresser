@@ -28,6 +28,7 @@ async def generate_text(payload: CompressRequest):
     'messages': messages,
     'stream': False,
     }  
+    # Не наследуем системный прокси: Ollama обычно доступна по локальному адресу.
     async with httpx.AsyncClient(timeout=timeout, trust_env=False) as client:
         response = await client.post(url, json=data)
         response.raise_for_status()
@@ -40,4 +41,3 @@ async def generate_text(payload: CompressRequest):
             text = body["response"].strip()
 
         return text
-    

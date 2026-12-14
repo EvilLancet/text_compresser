@@ -11,9 +11,11 @@ class SaveTable(Base):
     TextBefore = Column(Text, nullable=False)
     TextAfter = Column(Text, nullable=False)
     Compression = Column(String, nullable=False)
+    # Время фиксируется при создании записи и используется для сортировки истории.
     CreateData = Column(DateTime(), default=datetime.now)
     
     def to_dict(self):
+        # Преобразует поля модели в формат, который ожидает веб-интерфейс.
         return {
             "id": self.id,
             "original": self.TextBefore,
@@ -21,4 +23,3 @@ class SaveTable(Base):
             "compression": self.Compression,
             "date": self.CreateData.strftime("%d.%m.%Y, %H:%M:%S") if self.CreateData else ""
         }
-    

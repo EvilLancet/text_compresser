@@ -2,6 +2,7 @@ import asyncio
 from app.schemas import CompressRequest
 from app.ollama_client import generate_text, timeout
 
+# Выполняет генерацию по одной задаче за раз и связывает ответ с ожидающим запросом.
 class AiQueue:
     def __init__(self, worker):
         self._queue = asyncio.Queue()
@@ -17,9 +18,11 @@ class AiQueue:
         return self._active
 
     def get_wait_time(self):
+        # Учитывает новый запрос, выполняемую задачу и уже ожидающие в очереди.
         return int((self._queue.qsize() + 1 + self._active)*timeout.read)
     
     async def add_request(self, payload: CompressRequest):
+        # Future позволяет обработчику дождаться результата именно своей задачи.
         future = asyncio.get_running_loop().create_future()
         await self._queue.put((payload, future, payload.user_id))
         if not self._active:
@@ -27,6 +30,7 @@ class AiQueue:
         return await future
 
     def cancel(self, user_id):
+        # Активный worker прерывается сразу, ожидающая задача помечается для пропуска.
         if self._current_user == user_id and self._current_task:
             self._current_task.cancel()
         else:
@@ -75,6 +79,7 @@ class AiQueue:
                 if not future.done():
                     future.set_exception(e)
             finally:
+                # Снимает привязку к текущей задаче и освобождает слот очереди при любом исходе.
                 self._current_user = None
                 self._current_task = None
 

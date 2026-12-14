@@ -255,6 +255,7 @@
         // Загрузить максимальную длину текста с сервера
         async function loadMaxTextLength() {
         try {
+            // Синхронизируем проверку и счётчик с ограничением, настроенным на сервере.
             const response = await fetch('/max_length');
             if (response.ok) {
                 const data = await response.json();
@@ -485,6 +486,7 @@
 
         btn.addEventListener("click", async function () {
             if (isProcessing) {
+                // Прерываем ожидание браузера и отдельно просим сервер остановить генерацию.
                 if (abortController) abortController.abort();
 
                 try {
@@ -546,6 +548,7 @@
                     showCopyButton(true);
 
                     if (data.item) {
+                        // Сервер возвращает item только после успешного сохранения результата.
                         addHistoryItem(data.item);
                     }
                 }

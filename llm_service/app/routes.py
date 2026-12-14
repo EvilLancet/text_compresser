@@ -7,6 +7,7 @@ router = APIRouter()
 
 @router.post("/stop")
 async def stop(data: UserId):
+    # Очередь прерывает активную задачу пользователя или пропускает ожидающую.
     ai_queue.cancel(data.user_id)
     return {"success": True}
 
@@ -16,6 +17,7 @@ async def process_text(data: CompressRequest):
         result = await ai_queue.add_request(payload=data)
         return {"result": result, "success": True}
     except Exception as error:
+        # Возвращает основному сервису единый HTTP-статус для ошибок обработки.
         detail = str(error) or type(error).__name__
         raise HTTPException(status_code=502, detail=detail) from error
 
@@ -26,6 +28,7 @@ async def get_wait_time():
 
 @router.get("/levels")
 async def get_levels():
+    # Клиенту нужны только поля для списка выбора; инструкция модели остаётся внутри сервиса.
     return {
         "success": True,
         "items": [
