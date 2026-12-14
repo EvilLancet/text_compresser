@@ -192,6 +192,7 @@
         let isProcessing = false;
         let abortController = null;
 
+        // Получить уровень по его идентификатору
         function getLevelById(id) {
             for (var i = 0; i < levels.length; i++) {
                 if (levels[i].id === id) return levels[i];
@@ -199,7 +200,7 @@
             return levels[0] || null;
         }
 
-
+        // Заполнить селектор уровня сжатия
         function fillLevels(list) {
             levels = list || [];
             levelSelect.innerHTML = "";
@@ -229,6 +230,7 @@
             btn.disabled = false;
         }
 
+        // Загрузить уровни сжатия с сервера
         async function loadLevels() {
             try {
                 var response = await fetch("/levels");
@@ -250,6 +252,7 @@
             }
         }
 
+        // Загрузить максимальную длину текста с сервера
         async function loadMaxTextLength() {
         try {
             const response = await fetch('/max_length');
@@ -267,6 +270,7 @@
         }
 }
 
+        // Обновить счётчик символов
         function updateCharCounter() {
             var len = inputEl.value.length;
             charCounter.textContent = len + " / " + maxTextLength;
@@ -276,10 +280,12 @@
         inputEl.addEventListener("input", updateCharCounter);
         updateCharCounter();
 
+        // Показать или скрыть кнопку копирования   
         function showCopyButton(show) {
             copyBtn.classList.toggle("visible", show);
         }
-
+        
+        // Копирование текста в буфер обмена
         copyBtn.addEventListener("click", async function () {
             var text = resultDiv.textContent;
             if (!text || text === "Здесь появится сжатый текст" || text === "Ждём ответ..." || text === "Отменено") {
@@ -295,6 +301,7 @@
             }
         });
 
+        // Экранирование HTML для безопасного отображения в истории
         function escapeHtml(text) {
             return String(text)
                 .replace(/&/g, "&amp;")
@@ -303,12 +310,14 @@
                 .replace(/"/g, "&quot;");
         }
 
+        // Сокращение текста для отображения в истории
         function shortText(text, max) {
             max = max || 80;
             text = String(text);
             return text.length > max ? text.slice(0, max) + "…" : text;
         }
 
+        // Получить метку уровня сжатия для отображения в истории
         function levelLabel(idOrPercent) {
             var level = getLevelById(idOrPercent);
             if (level) return level.name + " (" + level.percent + ")";
@@ -316,6 +325,7 @@
             return String(idOrPercent);
         }
 
+        // Загрузить запись из истории в поля ввода и результат
         function loadFromHistory(item) {
             inputEl.value = item.original || "";
             resultDiv.textContent = item.result || "";
@@ -331,6 +341,7 @@
             showCopyButton(!!item.result);
         }
 
+        // Создать элемент истории для отображения в списке
         function createHistoryItem(item) {
             var div = document.createElement("div");
             div.className = "history-item";
@@ -356,6 +367,7 @@
             return div;
         }
 
+        // Отобразить список истории
         function renderHistory(items) {
             historyList.innerHTML = "";
 
@@ -369,6 +381,7 @@
             });
         }
 
+        // Добавить новую запись в историю
         function addHistoryItem(item) {
             if (historyList.textContent === "Пока пусто") {
                 historyList.innerHTML = "";
@@ -376,6 +389,7 @@
             historyList.prepend(createHistoryItem(item));
         }
 
+        // Загрузить историю с сервера
         async function loadHistory() {
             try {
                 var response = await fetch("/history");
@@ -394,6 +408,7 @@
             }
         }
 
+        // Удалить запись из истории
         async function deleteHistoryItem(id, element) {
             try {
                 var response = await fetch("/history/" + id, {
@@ -444,6 +459,7 @@
             arrow.textContent = content.classList.contains("open") ? "▲" : "▼";
         });
 
+        // Инициализация: загрузка уровней и истории
         async function init() {
 			await loadLevels();
 			await loadHistory();
@@ -452,12 +468,14 @@
 		init();
         loadMaxTextLength();
 
+        // Обработчик кнопки "Сжать" / "Отменить"
         function setButtonToCancel() {
             btn.textContent = "Отменить";
             btn.classList.add("cancel");
             isProcessing = true;
         }
 
+        // Возврат кнопки к нормальному состоянию
         function setButtonToNormal() {
             btn.textContent = "Сжать";
             btn.classList.remove("cancel");
