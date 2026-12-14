@@ -9,10 +9,14 @@
 #show: codly.lang-set_(languages: codly-languages)
 #show raw.where(block: true): codly.new
 
-#align(center)[
-  *Прикладная математика и информатика* \
-  *Прикладная информатика*
-]
+#import "title.typ": title
+#title(
+  "Прикладная математика и информатика",
+  "Прикладная информатика",
+  "",
+  "",
+  ""
+)
 #pagebreak()
 #outline()
 #pagebreak()
@@ -418,12 +422,7 @@
  [*TextRequest*], [Pydantic-модель текста и уровня сокращения.], [Поля: `text` \
  `compression`; для текста задан максимальный размер.],
  [*UserId*], [Схема идентификатора пользователя для служебных запросов.], [Поле UUID пользователя.],
- [*SaveTable*], [ORM-модель записи истории.], [Поля: `id` \
- `UUID` \
- `TextBefore` \
- `TextAfter` \
- `Compression` \
- `CreateData`.],
+ [*SaveTable*], [ORM-модель записи истории.], [Модель записи истории; состав полей приведён в предыдущем разделе.],
  [*engine*], [SQLAlchemy engine для подключения к БД.], [Создаётся по `DATABASE_URL`.],
  [*SessionLocal*], [Сессия базы данных.], [Отключены: `autocommit` \
  `autoflush`; объекты сохраняются после `commit`.],
@@ -452,6 +451,12 @@
  table.cell(colspan: 3, align: center)[#raw("def delete_all_history(user_id, db)", lang: "python")],
  [Удаляет все записи пользователя и фиксирует транзакцию.], [`user_id`, UUID пользователя; \
  `db`, сессия БД.], [Объект `{success: true}`.],
+)
+
+#pagebreak()
+#table(
+ columns: 3, stroke: 0.55pt, inset: 5pt,
+ table.header([*Назначение функции*], [*Входные параметры*], [*Возвращаемое значение*]),
  table.cell(colspan: 3, align: center)[#raw("def delete_one_history(record_id, user_id, db)", lang: "python")],
  [Ищет запись по идентификатору и UUID владельца, при наличии удаляет её.], [`record_id`, id записи; \
  `user_id`, UUID владельца; \
@@ -530,6 +535,7 @@
  [*OLLAMA_MODEL*], [Имя модели, используемой для генерации.], [Настраивается окружением; по умолчанию `qwen3.5:4b`.],
 )
 
+#pagebreak()
 #table(
  columns: 3, stroke: 0.55pt, inset: 5pt,
  table.header([*Назначение функции*], [*Входные параметры*], [*Возвращаемое значение*]),
@@ -547,6 +553,12 @@
  [Инициализирует очередь, worker, флаги выполнения, задачу обработки и состояние отмен.], [`worker`, асинхронная функция выполнения одной задачи.], [Инициализированный экземпляр `AiQueue`.],
  table.cell(colspan: 3, align: center)[#raw("AiQueue.active", lang: "python")],
  [Возвращает состояние активности worker-цикла.], [`self`, экземпляр очереди.], [Булево значение `_active`.],
+)
+
+#pagebreak()
+#table(
+ columns: 3, stroke: 0.55pt, inset: 5pt,
+ table.header([*Назначение функции*], [*Входные параметры*], [*Возвращаемое значение*]),
  table.cell(colspan: 3, align: center)[#raw("AiQueue.get_wait_time(self)", lang: "python")],
  [Оценивает ожидание с учётом количества задач в очереди, активной обработки и тайм-аута модели.], [`self`, экземпляр очереди.], [`int((self._queue.qsize() + 1 + self._active) * timeout.read)`, оценка в секундах; \
  активный worker учитывается как `1` или `0`.],
@@ -562,6 +574,12 @@
  [Извлекает задачи, пропускает отменённые, вызывает worker и освобождает очередь; исключение передаёт ожидающему запросу через Future.], [`self`, экземпляр очереди.], [Завершает Future результатом worker; \
  при отмене передаёт пустую строку; \
  при исключении передаёт само исключение.],
+)
+
+#pagebreak()
+#table(
+ columns: 3, stroke: 0.55pt, inset: 5pt,
+ table.header([*Назначение функции*], [*Входные параметры*], [*Возвращаемое значение*]),
  table.cell(colspan: 3, align: center)[#raw("async def routes.stop(data)", lang: "python")],
  [Проверяет схему пользователя и передаёт запрос на отмену в очередь.], [`data`, `UserId` с `user_id`.], [JSON `{success: true}`.],
  table.cell(colspan: 3, align: center)[#raw("async def routes.process_text(data)", lang: "python")],
@@ -615,7 +633,6 @@
 + *«Не удалось скопировать»* — браузер не смог поместить результат в буфер обмена, например из-за ограничений доступа к буферу.
 + *«Отменено»* — пользователь остановил текущую обработку; результат не сохраняется в истории.
 + *Ошибка проверки запроса* — запрос к API не содержит обязательные данные, содержит данные неверного типа или текст длиннее допустимого размера.
-+
 #pagebreak()
 #set align(center)
 = Инструкция пользователя
