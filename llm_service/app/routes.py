@@ -1,4 +1,4 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 from app.schemas import UserId, CompressRequest
 from app.llm_queue import ai_queue
 from app.prompts import COMPRESSION_LEVELS
@@ -12,8 +12,12 @@ async def stop(data: UserId):
 
 @router.post("/add_to_queue")
 async def process_text(data: CompressRequest):
-    result = await ai_queue.add_request(payload=data)
-    return {"result":result, "success": True}
+    try:
+        result = await ai_queue.add_request(payload=data)
+        return {"result": result, "success": True}
+    except Exception as error:
+        detail = str(error) or type(error).__name__
+        raise HTTPException(status_code=502, detail=detail) from error
 
 @router.get("/get_wait_time")
 async def get_wait_time():

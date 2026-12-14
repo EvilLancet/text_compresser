@@ -517,8 +517,11 @@
 
                 var data = await response.json();
 
-                if (data.result === "Отменено" || data.success === false) {
-                    resultDiv.textContent = data.result || "Отменено";
+                if (data.result === "Отменено") {
+                    resultDiv.textContent = "Отменено";
+                    showCopyButton(false);
+                } else if (data.success === false) {
+                    resultDiv.textContent = "Ошибка: " + (data.result || "Не удалось обработать текст");
                     showCopyButton(false);
                 } else {
                     resultDiv.textContent = data.result;

@@ -73,7 +73,7 @@ class AiQueue:
                     future.set_result("")
             except Exception as e:
                 if not future.done():
-                    future.set_result("")  # или можно пробросить ошибку
+                    future.set_exception(e)
             finally:
                 self._current_user = None
                 self._current_task = None

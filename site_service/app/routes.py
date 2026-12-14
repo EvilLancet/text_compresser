@@ -100,6 +100,17 @@ async def process_text(
             "item": None
         }
 
+    except httpx.HTTPStatusError as error:
+        try:
+            detail = error.response.json().get("detail", "Ошибка LLM-сервиса")
+        except ValueError:
+            detail = "Ошибка LLM-сервиса"
+        return {
+            "result": str(detail),
+            "success": False,
+            "item": None
+        }
+
     except httpx.HTTPError:
         return {
             "result": "Ошибка при обращении к LLM-сервису",
